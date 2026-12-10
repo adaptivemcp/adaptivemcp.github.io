@@ -65,6 +65,15 @@ Check the result locally first with `pnpm docs:preview`. Nothing is published by
 `main`; publishing is the explicit command. The custom domain (`adaptivemcp.dev`) is pinned
 by `docs/public/CNAME`, which is copied into `dist/`.
 
+**The one hosted step that cannot be removed:** GitHub Pages builds the branch with its own
+workflow, `pages-build-deployment`. So with Actions disabled on this repository, the push
+lands on `gh-pages` but **nothing is built or deployed** — measured 2026-12-10: a build
+request with Actions disabled never appeared; enabling Actions and requesting the same build
+produced `built 01bda8c`. The site therefore stays at whatever was last deployed. To publish
+after a content change, either re-enable Actions for this repository for the one build, or
+move hosting to a target that serves prebuilt files (Cloudflare Pages, an object store, a
+static host). There is no fully local path to GitHub Pages.
+
 ## Related repositories
 
 - [`kemalelmizan/adaptive-mcp`](https://github.com/kemalelmizan/adaptive-mcp) — the packages, examples, SEP, and release flow
