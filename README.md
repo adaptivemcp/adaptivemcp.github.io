@@ -22,7 +22,7 @@ small D3 component (`docs/.vitepress/theme/GraphExplorer.vue`).
 | `docs/public/` | Static assets: `CNAME`, `llms.txt`, `robots.txt`, sample graph JSON |
 | `docs/.vitepress/` | Site config, custom theme, `GraphExplorer.vue` |
 | `scripts/sitemap.mjs` | Post-build sitemap generator (no external deps) |
-| `.github/workflows/deploy.yml` | GitHub Pages deploy on push to `main` |
+| `pnpm docs:deploy` | Build, generate the sitemap, publish `dist/` to `gh-pages` |
 
 ## Local development
 
@@ -53,9 +53,17 @@ pnpm docs:sitemap   # generate sitemap.xml (run after docs:build)
 
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site,
-generates the sitemap, and publishes to GitHub Pages. The custom domain
-(`adaptivemcp.dev`) is pinned by `docs/public/CNAME`.
+Publishing happens on the machine that holds the checkout: there is no deploy workflow.
+GitHub Pages serves the **`gh-pages` branch**, so a deploy is a build plus a push to that
+branch:
+
+```bash
+pnpm docs:deploy   # docs:build → docs:sitemap → gh-pages -d docs/.vitepress/dist
+```
+
+Check the result locally first with `pnpm docs:preview`. Nothing is published by pushing to
+`main`; publishing is the explicit command. The custom domain (`adaptivemcp.dev`) is pinned
+by `docs/public/CNAME`, which is copied into `dist/`.
 
 ## Related repositories
 
