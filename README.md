@@ -63,16 +63,16 @@ pnpm docs:deploy   # docs:build → docs:sitemap → gh-pages -d docs/.vitepress
 
 Check the result locally first with `pnpm docs:preview`. Nothing is published by pushing to
 `main`; publishing is the explicit command. The custom domain (`adaptivemcp.dev`) is pinned
-by `docs/public/CNAME`, which is copied into `dist/`.
+by `docs/public/CNAME`, and `docs/public/.nojekyll` keeps Pages from running Jekyll over the
+prebuilt files; both are copied into `dist/`.
 
 **The one hosted step that cannot be removed:** GitHub Pages builds the branch with its own
-workflow, `pages-build-deployment`. So with Actions disabled on this repository, the push
-lands on `gh-pages` but **nothing is built or deployed** — measured 2026-12-10: a build
-request with Actions disabled never appeared; enabling Actions and requesting the same build
-produced `built 01bda8c`. The site therefore stays at whatever was last deployed. To publish
-after a content change, either re-enable Actions for this repository for the one build, or
-move hosting to a target that serves prebuilt files (Cloudflare Pages, an object store, a
-static host). There is no fully local path to GitHub Pages.
+workflow, `pages-build-deployment`. Actions is enabled **for this repository only** — the
+org's other repositories keep it off — so a push to `gh-pages` is built and deployed by
+GitHub, not by a workflow we maintain. Measured 2026-12-10: with Actions disabled the push
+landed and nothing was built; with it enabled, a branch push produced a successful
+`pages-build-deployment` run. Turning Actions off here freezes publishing again, and the
+local `pnpm docs:deploy` cannot replace it — there is no fully local path to GitHub Pages.
 
 ## Related repositories
 
