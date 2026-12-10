@@ -4,7 +4,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:sitemap": "node scripts/sitemap.mjs",
-    "docs:deploy": "pnpm docs:build && pnpm docs:sitemap && gh-pages -d docs/.vitepress/dist"
+    "docs:deploy": "pnpm docs:build && pnpm docs:sitemap && gh-pages -d docs/.vitepress/dist --dotfiles -m \"docs: publish $(git rev-parse --short HEAD)\""
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

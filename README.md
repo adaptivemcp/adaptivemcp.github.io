@@ -58,7 +58,9 @@ GitHub Pages serves the **`gh-pages` branch**, so a deploy is a build plus a pus
 branch:
 
 ```bash
-pnpm docs:deploy   # docs:build → docs:sitemap → gh-pages -d docs/.vitepress/dist
+# docs:build → docs:sitemap → gh-pages -d docs/.vitepress/dist --dotfiles
+# (--dotfiles is required: without it `CNAME` and `.nojekyll` are filtered out of the push)
+pnpm docs:deploy
 ```
 
 Check the result locally first with `pnpm docs:preview`. Nothing is published by pushing to
