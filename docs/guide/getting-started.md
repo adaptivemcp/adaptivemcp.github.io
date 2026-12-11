@@ -145,10 +145,15 @@ const router = new Router({
     { id: "gpt-5-mini", costWeight: 1, latencyWeight: 1 },
     { id: "gpt-5", costWeight: 4, latencyWeight: 0.6 },
   ],
-  budget: { perToolLimit: 0.05 },
+  budget: { perToolLimit: 0.05, perServerLimit: 0.5 },
 });
 router.routeAll();   // writes `model` + `routing` recommendations to the store
 ```
+
+Both limits are enforced: at 80% of a limit the router writes an
+`approaching_budget` recommendation, at 100% an `over_budget` one, and the server
+limit sums that server's tool records (a tool with no server name is not part of
+one).
 
 ### Gate a planned tool call
 
