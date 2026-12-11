@@ -36,6 +36,10 @@ with
 The full runbook — including the per-package trusted-publisher setup — is
 [`docs/RELEASE.md`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/docs/RELEASE.md).
 
+[`memory`](/guide/store-and-view) is the SQLite store every package writes to, and
+[`extension`](/guide/store-and-view) is the derived view over it — store paths and options,
+the open error contract, metric cells and windows, and how the YAML is produced.
+
 <!-- packages:published:start -->
 | Package | Version | Description |
 | --- | --- | --- |

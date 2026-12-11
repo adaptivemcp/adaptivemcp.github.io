@@ -70,7 +70,8 @@ export default withMermaid(defineConfig({
           { text: 'Architecture', link: '/guide/architecture' },
           { text: 'The Agent', link: '/guide/agent' },
           { text: 'Execution Graph Explorer', link: '/guide/graph-explorer' },
-          { text: 'The tools-metadata Extension', link: '/guide/extension' }
+          { text: 'The tools-metadata Extension', link: '/guide/extension' },
+          { text: 'The store and the derived view', link: '/guide/store-and-view' }
         ]
       },
       {
