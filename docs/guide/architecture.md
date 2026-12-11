@@ -100,8 +100,9 @@ invocation, with parent/child links) when graph tracking is enabled.
   `approval`, `workflow`, `sampling`, or `decoding`, plus `payload`, `rationale`,
   `confidence`). Written by the routing/orchestration/approval packages.
 - **`ToolStats`**: `invocations`, `failures`, `failureRate`, `avgDurationMs`,
-  `totalCost`, `avgOutputTokens`, `lastObservedAt`. Folded from each execution
-  event.
+  `durationCount`, `totalCost`, `avgOutputTokens`, `lastObservedAt`. Folded from
+  each execution event; `avgDurationMs` averages the observations that carried a
+  duration (`durationCount` is that divisor), so an untimed report does not dilute it.
 - **`ToolRecord`**: the aggregate row (`toolName`, `serverName`, `annotation`,
   `insights`, `recommendations`, `stats`, `updatedAt`).
 
