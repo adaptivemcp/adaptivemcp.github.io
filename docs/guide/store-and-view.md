@@ -102,7 +102,9 @@ writing. Every field is a projection of stored data — edit the store, or nothi
   `dev.adaptivemcp://execution-graph/{sessionId}` (with `/mermaid` and `/dot` renderings),
   `dev.adaptivemcp://workflow-graph/{workflowId}`, and
   `dev.adaptivemcp://graph-insights/{sessionId}`. Large graphs page with a cursor rather than
-  being truncated silently.
+  being truncated silently: the cursor names the last node of the page you have, and edges are
+  always sent in full so a page never looks disconnected. A `pageSize` that is not a positive
+  whole number is refused — `0` would return an empty page with no cursor to continue from.
 
 Middleware contributes to the view through `setMiddlewareView(...)`, so a compressor can
 publish its hash and savings without the extension knowing what it is.
