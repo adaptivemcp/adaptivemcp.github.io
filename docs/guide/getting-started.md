@@ -221,12 +221,20 @@ See the [Examples](/examples) page for what each scenario demonstrates.
 ## Run the agent
 
 The libraries have a real host: the
-[**Adaptive MCP agent**](https://github.com/adaptivemcp/agent) — a
-provider-agnostic, MCP-native agent that owns both the LLM completion and the
-tool execution. From that repo:
+[**Adaptive MCP agent**](/guide/agent) — a provider-agnostic, MCP-native agent
+that owns both the LLM completion and the tool execution. Install the published
+package and point it at any MCP server:
 
 ```bash
-# build the libraries first (this monorepo), then:
+npm install @adaptivemcp/agent
+npx adaptivemcp-agent --help
+```
+
+To work on the host itself, clone
+[`adaptivemcp/agent`](https://github.com/adaptivemcp/agent); its offline demo
+needs no keys or network:
+
+```bash
 cd ../agent && pnpm install
 pnpm demo    # offline: agent loop → telemetry → evaluation → derived view → decoding
 ```

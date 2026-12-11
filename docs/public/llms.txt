@@ -17,6 +17,7 @@ ignores it.
 - Getting Started: https://adaptivemcp.dev/guide/getting-started
 - Architecture: https://adaptivemcp.dev/guide/architecture
 - The tools-metadata Extension: https://adaptivemcp.dev/guide/extension
+- The Agent: https://adaptivemcp.dev/guide/agent
 - Packages: https://adaptivemcp.dev/packages
 - Examples: https://adaptivemcp.dev/examples
 
@@ -35,8 +36,9 @@ ignores it.
 - @adaptivemcp/middleware — Pluggable middleware chain
 - @adaptivemcp/mcp-binary — CLI-binary -> MCP-server stdio wrapper
 - @adaptivemcp/graph-analysis — Execution-graph intelligence (critical path, bottlenecks, cascades, forecasting)
+- @adaptivemcp/opencode-plugin — OpenCode host adapter (maps OpenCode hooks to telemetry and middleware)
 
-Not yet published: @adaptivemcp/opencode-plugin (experimental OpenCode host adapter).
+The host that consumes all of them is published separately as @adaptivemcp/agent.
 
 ## Source
 

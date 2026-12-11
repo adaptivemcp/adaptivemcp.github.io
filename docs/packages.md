@@ -17,11 +17,24 @@ packages are dependency-light and follow the same boundaries as the
 ## Published (`@adaptivemcp/*`)
 
 All packages below are published to npm (see `PUBLISHABLE_PACKAGES` in
-[`scripts/lib/workspace.ts`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/scripts/lib/workspace.ts)),
-released with the
+[`scripts/lib/workspace.ts`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/scripts/lib/workspace.ts)).
+
+Releases are **tag-triggered**. Pushing an annotated `vX.Y.Z` tag — or
+`<package>-vX.Y.Z` for a single package — runs
+[`.github/workflows/release.yml`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/.github/workflows/release.yml),
+which builds the publishable packages and publishes them through
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers): GitHub's
+OIDC identity is the credential, so no token, one-time code or browser click is
+involved, and each version ships with SLSA provenance. Every gate still runs
+locally (`pnpm ci`); this workflow is the one hosted step.
+
+The local flow remains the fallback and the recovery path when the workflow
+cannot publish:
 [`scripts/release.ts`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/scripts/release.ts)
-flow (see [`docs/RELEASE.md`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/docs/RELEASE.md)
-for the full release runbook).
+with
+[`scripts/version-release.ts`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/scripts/version-release.ts).
+The full runbook — including the per-package trusted-publisher setup — is
+[`docs/RELEASE.md`](https://github.com/kemalelmizan/adaptive-mcp/blob/main/docs/RELEASE.md).
 
 <!-- packages:published:start -->
 | Package | Version | Description |
