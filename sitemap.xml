@@ -43,6 +43,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://adaptivemcp.dev/guide/store-and-view</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://adaptivemcp.dev/packages</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
