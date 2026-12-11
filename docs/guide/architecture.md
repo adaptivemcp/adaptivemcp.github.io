@@ -104,7 +104,9 @@ invocation, with parent/child links) when graph tracking is enabled.
 - **`ToolStats`**: `invocations`, `failures`, `failureRate`, `avgDurationMs`,
   `durationCount`, `totalCost`, `avgOutputTokens`, `lastObservedAt`. Folded from
   each execution event; `avgDurationMs` averages the observations that carried a
-  duration (`durationCount` is that divisor), so an untimed report does not dilute it.
+  duration (`durationCount` is that divisor), so an untimed report does not dilute
+  it, and `lastObservedAt` is the newest observation — a replayed report never moves
+  it backwards.
 - **`ToolRecord`**: the aggregate row (`toolName`, `serverName`, `annotation`,
   `insights`, `recommendations`, `stats`, `updatedAt`).
 
