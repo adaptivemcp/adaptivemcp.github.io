@@ -66,6 +66,12 @@ with `pnpm --filter @adaptivemcp/examples build`) and a local
 - **Plans and modes are run policy.** `--tasks` adds a task list the model can
   write, `--mode tasks` holds a turn open until it is done, and
   `--plan-interval` re-plans from recorded state — never from the conversation.
+- **Delegation is bounded and reports back.** `--task` (and every mode) exposes a
+  `task` tool: a sub-agent runs in its own session with the parent's tools narrowed
+  by the named specialist's policy, never auto-approves, and cannot delegate again.
+  A background child's completion arrives as a steering turn on the next step — and
+  the loop checks once more before it accepts a stop, so a child that finishes while
+  the parent is writing its final answer is still seen, not reported after it.
 - **Remote servers are real clients.** OAuth 2.1 (authorization code, client
   credentials, JWT bearer), resource and authorization-server discovery, PKCE,
   refresh and scope step-up — plus elicitation that is off unless a person can
