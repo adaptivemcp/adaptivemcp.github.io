@@ -55,6 +55,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { AdaptiveRuntime } from "@adaptivemcp/runtime";
+import { TOOLS_METADATA_RESOURCE_URI } from "@adaptivemcp/spec";
 
 export async function startServer(dbPath?: string, yamlPath?: string) {
   const runtime = new AdaptiveRuntime({ dbPath, yamlPath });
@@ -93,7 +94,7 @@ export async function startServer(dbPath?: string, yamlPath?: string) {
   // The Adaptive MCP resource: a derived YAML view of the store.
   server.registerResource(
     "tools-metadata",
-    "dev.adaptivemcp/tools-metadata",
+    TOOLS_METADATA_RESOURCE_URI, // "dev.adaptivemcp://tools-metadata" — a URL, as MCP requires
     { title: "Adaptive MCP Tools Metadata", mimeType: "application/yaml" },
     async (uri) => ({
       contents: [{ uri: uri.href, mimeType: "application/yaml", text: runtime.extension.resourceText() }],
@@ -147,7 +148,7 @@ export async function runClient() {
   }
   await client.callTool({ name: "deploy_service", arguments: { environment: "prod", version: "1.0.0" } });
 
-  const res = await client.readResource({ uri: "dev.adaptivemcp/tools-metadata" });
+  const res = await client.readResource({ uri: "dev.adaptivemcp://tools-metadata" });
   const text = (res.contents[0] as { text: string }).text;
   console.log("\n--- tools-metadata.yaml (from server resource) ---\n");
   console.log(text);
@@ -186,10 +187,12 @@ runtime.observeCompleted({
 //   event → MemoryStore → insights → tools-metadata.yaml
 ```
 
-Run the local loop:
+Run the local loop (no child process, no server — `node dist/client.js` runs the stdio client
+from Walkthrough 2 instead):
 
 ```bash
-node dist/client.js
+pnpm client:local
+# or: node -e "import('./dist/client.js').then(m => m.runLocalLoop())"
 ```
 
 ## Scenarios
@@ -210,6 +213,7 @@ own `tools-metadata.*.yaml` next to them so you can diff the view across phases.
 | `node dist/scenarios/debugging-deployment.js` | graph-analysis · extension | Causal cascade, anti-pattern detection, workflow forecasting, Mermaid + GraphViz DOT. |
 | `node dist/scenarios/middleware.js` | middleware · thin-client | The pluggable middleware chain around tool calls. |
 | `node dist/scenarios/decoding-policy.js` | routing · spec | Backend-agnostic decoding profiles resolved into per-backend sampler knobs. |
+| `node dist/scenarios/sampling-recommendations.js` | routing · thin-client · extension | A high observed failure rate becomes a `sampling` recommendation (lower temperature/top_p), which the host can apply per call; the view carries it under `annotation.sampling`. |
 
 Run them all:
 
@@ -225,16 +229,21 @@ node dist/scenarios/cost-optimization.js
 node dist/scenarios/debugging-deployment.js
 node dist/scenarios/middleware.js
 node dist/scenarios/decoding-policy.js
+node dist/scenarios/sampling-recommendations.js
 ```
 
 ### Sample YAML views
 
 Committed, illustrative examples of the derived view live in
-[`yaml/`](https://github.com/kemalelmizan/adaptive-mcp/tree/main/examples/yaml):
+[`yaml/`](https://github.com/kemalelmizan/adaptive-mcp/tree/main/examples/yaml) — one per
+scenario:
 
 - `yaml/healthy.yaml`: reliable tool with a human annotation.
 - `yaml/flaky.yaml`: regression detected; `observed_failure_rate` insight appears.
 - `yaml/annotated.yaml`: full shape including a `recommendations` entry.
+- `yaml/decoding-policy.yaml`: `decoding` recommendations resolved per backend.
+- `yaml/middleware.yaml`: the `middleware` map a compressor contributes to.
+- `yaml/sampling-recommendations.yaml`: `annotation.sampling` plus per-model `metrics`.
 
 These mirror what the scenarios print. Use them to see the schema at a glance.
 
