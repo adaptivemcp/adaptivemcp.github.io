@@ -95,7 +95,9 @@ invocation, with parent/child links) when graph tracking is enabled.
 - **`Annotation`**: static, human-authored metadata (`risk`, `owner`, `tags`,
   `description`). Never changes on its own.
 - **`Insight`**: learned from observed behavior (`key`, `value`, `confidence`,
-  `source` of `evaluation` or `telemetry`, `sampleSize`). Upserted by key.
+  `source` of `evaluation` or `telemetry`, `sampleSize` — the observations the value
+  was computed from, so a duration insight counts only reports that carried one).
+  Upserted by key.
 - **`Recommendation`**: suggested adaptation (`type` of `model`, `routing`,
   `approval`, `workflow`, `sampling`, or `decoding`, plus `payload`, `rationale`,
   `confidence`). Written by the routing/orchestration/approval packages.
