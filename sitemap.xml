@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://adaptivemcp.dev/guide/execution-control</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://adaptivemcp.dev/guide/extension</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>

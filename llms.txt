@@ -19,6 +19,7 @@ ignores it.
 - The tools-metadata Extension: https://adaptivemcp.dev/guide/extension
 - The Agent: https://adaptivemcp.dev/guide/agent
 - The store and the derived view: https://adaptivemcp.dev/guide/store-and-view
+- Approval, middleware and jobs: https://adaptivemcp.dev/guide/execution-control
 - Packages: https://adaptivemcp.dev/packages
 - Examples: https://adaptivemcp.dev/examples
 
