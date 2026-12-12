@@ -1,7 +1,7 @@
 # The store and the derived view
 
 Two packages carry the persistence boundary. `@adaptivemcp/memory` is the SQLite store every
-other package writes to; `@adaptivemcp/extension` is a *projection* of it. The derived
+other package writes to; `@adaptivemcp/extension` is a _projection_ of it. The derived
 `tools-metadata.yaml` is never the source of truth — if the YAML and the store disagree, the
 store is right.
 
@@ -23,14 +23,14 @@ const memory = new MemoryStore({
 });
 ```
 
-| Option | Default | What it does |
-| --- | --- | --- |
-| `path` | `":memory:"` | The SQLite file. `":memory:"` is a real in-memory database, not a stub. |
-| `pragmas.journalMode` | `"WAL"` | Ignored for `:memory:` — WAL needs a file. |
-| `pragmas.synchronous` | `"NORMAL"` | |
-| `pragmas.busyTimeoutMs` | `5000` | |
-| `retention.maxAgeMs` | unset | Opportunistic pruning of execution nodes, at most once an hour. |
-| `metricCardinality.maxModelsPerTool` | `8` | Past the cap, new models fold into one `other` bucket instead of growing the table. |
+| Option                               | Default      | What it does                                                                        |
+| ------------------------------------ | ------------ | ----------------------------------------------------------------------------------- |
+| `path`                               | `":memory:"` | The SQLite file. `":memory:"` is a real in-memory database, not a stub.             |
+| `pragmas.journalMode`                | `"WAL"`      | Ignored for `:memory:` — WAL needs a file.                                          |
+| `pragmas.synchronous`                | `"NORMAL"`   |                                                                                     |
+| `pragmas.busyTimeoutMs`              | `5000`       |                                                                                     |
+| `retention.maxAgeMs`                 | unset        | Opportunistic pruning of execution nodes, at most once an hour.                     |
+| `metricCardinality.maxModelsPerTool` | `8`          | Past the cap, new models fold into one `other` bucket instead of growing the table. |
 
 `PRAGMA foreign_keys` is always on, and migrations run when the store is opened — an older file
 is upgraded in place, a newer schema is refused rather than half-read.
@@ -49,16 +49,16 @@ the first statement — not at `open`.
 
 ### What it records
 
-| Method | What lands in the store |
-| --- | --- |
-| `ensureTool(name, server)` | A tool record, created once |
-| `recordExecution(event)` | Tool stats and metric cells; the event itself is folded, not kept |
-| `recordExecutionNode(node)` | Execution-graph nodes for the session/workflow views |
-| `recordTask(task)` / `addTaskDependency` | The shared task list; `readyTasks(session)` honours dependencies |
-| `recordStep(step)` | Typed `ActionStep` / `PlanStep` history |
-| `recordContext(event)` | A context-load count per item, with its token cost |
-| `recordContextEdge(edge)` | A pointer between documents, with an ordinal for read order |
-| `contextStats()` | Loads and tokens per item, most-loaded first |
+| Method                                   | What lands in the store                                           |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| `ensureTool(name, server)`               | A tool record, created once                                       |
+| `recordExecution(event)`                 | Tool stats and metric cells; the event itself is folded, not kept |
+| `recordExecutionNode(node)`              | Execution-graph nodes for the session/workflow views              |
+| `recordTask(task)` / `addTaskDependency` | The shared task list; `readyTasks(session)` honours dependencies  |
+| `recordStep(step)`                       | Typed `ActionStep` / `PlanStep` history                           |
+| `recordContext(event)`                   | A context-load count per item, with its token cost                |
+| `recordContextEdge(edge)`                | A pointer between documents, with an ordinal for read order       |
+| `contextStats()`                         | Loads and tokens per item, most-loaded first                      |
 
 ### Metric cells and windows
 
@@ -82,8 +82,11 @@ drill-down. There is no raw events table — this is how the store stays queryab
 ```ts
 import { ExtensionController } from "@adaptivemcp/extension";
 
-const extension = new ExtensionController({ memory, yamlPath: "tools-metadata.yaml" });
-extension.sync();                       // store -> yamlPath + the in-memory document
+const extension = new ExtensionController({
+  memory,
+  yamlPath: "tools-metadata.yaml",
+});
+extension.sync(); // store -> yamlPath + the in-memory document
 extension.resourceText("application/json"); // the same document, for an MCP client
 ```
 
@@ -92,7 +95,7 @@ writing. Every field is a projection of stored data — edit the store, or nothi
 
 - **Resource URI:** `dev.adaptivemcp://tools-metadata`. YAML is the default representation;
   `application/json` is served by content negotiation.
-- **`etag`** is a hash of the *meaningful* content (version + tools), never of the volatile
+- **`etag`** is a hash of the _meaningful_ content (version + tools), never of the volatile
   `generated_at` timestamp, so two renders of an unchanged store produce the same etag. Pass
   `ifNoneMatch` and an unchanged document answers `notModified: true` instead of being resent.
 - **Per-tool shape:** static annotation (only the fields a human or a server set), learned
@@ -104,7 +107,18 @@ writing. Every field is a projection of stored data — edit the store, or nothi
   `dev.adaptivemcp://graph-insights/{sessionId}`. Large graphs page with a cursor rather than
   being truncated silently: the cursor names the last node of the page you have, and edges are
   always sent in full so a page never looks disconnected. A `pageSize` that is not a positive
-  whole number is refused — `0` would return an empty page with no cursor to continue from.
+  whole number is refused — `0` would return an empty page with no cursor to continue from. The
+  graph's `etag` is page-scoped: it hashes the version, session, workflow, the page's nodes and
+  that full edge set, but not `next_cursor`, which is derived from exactly those (the last node of
+  a page that has more).
+- **Workflow graph.** `common_patterns` lists the tool sequences observed in the workflow with
+  their `frequency` (share of runs), average run duration and `success_rate` — a run succeeded
+  only when every node completed, so an in-progress or cancelled one does not count.
+  `critical_path` names the tools that appeared on a run's slowest path, with the share of runs
+  whose path contains each tool and the tool's average node duration. A run's duration is the
+  **sum of its nodes**, not its root's: the root is often an orchestrator with no duration of its
+  own, and a run that recorded no duration at all is left out of the average rather than counted
+  as 0 ms. The workflow stats, the pattern stats and the forecast all use that same rule.
 
 Middleware contributes to the view through `setMiddlewareView(...)`, so a compressor can
 publish its hash and savings without the extension knowing what it is.
